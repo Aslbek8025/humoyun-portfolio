@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talaba Sayti (1 fayl) | Portfolio</title>
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:rgba(255,255,255,.06);
+      --text:#eaf0ff;
+      --muted:rgba(234,240,255,.7);
+      --accent:#6ee7ff;
+      --accent2:#a78bfa;
+      --border:rgba(255,255,255,.12);
+      --shadow:0 20px 60px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 10% 10%, rgba(110,231,255,.18), transparent),
+        radial-gradient(900px 500px at 90% 20%, rgba(167,139,250,.16), transparent),
+        linear-gradient(180deg, #060a14, var(--bg));
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1050px; margin:0 auto; padding:18px}
+    header.nav{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter:blur(10px);
+      background:rgba(6,10,20,.65);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700}
+    .logo{
+      width:34px;height:34px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      box-shadow:0 10px 30px rgba(110,231,255,.15);
+    }
+    nav.links{display:flex; gap:10px; flex-wrap:wrap}
+    nav.links a{
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid transparent;
+      color:var(--muted);
+      transition:.2s ease;
+    }
+    nav.links a:hover{
+      color:var(--text);
+      border-color:var(--border);
+      background:rgba(255,255,255,.05);
+    }
+    nav.links a.active{
+      color:var(--text);
+      border-color:rgba(110,231,255,.35);
+      background:rgba(110,231,255,.08);
+    }
+
+    .hero{padding:36px 0 18px}
+    .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:16px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    h1,h2,h3{margin:0 0 10px}
+    h1{font-size:36px; letter-spacing:-.4px}
+    h2{font-size:22px}
+    p{margin:0 0 10px; color:var(--muted)}
+    .badges{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    .badge{
+      font-size:13px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+    }
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      border:1px solid rgba(110,231,255,.35);
+      background:rgba(110,231,255,.10);
+      padding:10px 12px;
+      border-radius:14px;
+      color:var(--text);
+      cursor:pointer;
+      transition:.2s ease;
+    }
+    .btn:hover{transform:translateY(-1px); background:rgba(110,231,255,.14)}
+
+    .kpi{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:10px}
+    .kpi .box{
+      padding:12px; border-radius:16px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+    }
+    .kpi .num{font-size:20px; font-weight:700}
+    .kpi .label{font-size:13px; color:var(--muted)}
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px}
+    ul.list{margin:8px 0 0; padding-left:18px; color:var(--muted)}
+    .small{font-size:13px; color:rgba(234,240,255,.65)}
+    .footer{margin-top:18px; padding:18px 0 26px; border-top:1px solid var(--border); color:rgba(234,240,255,.55)}
+
+    /* Pages (sections) */
+    section.page{display:none}
+    section.page.active{display:block}
+
+    /* Form */
+    .form{display:grid; gap:10px; margin-top:10px}
+    .input{
+      width:100%;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      outline:none;
+    }
+    textarea.input{min-height:120px; resize:vertical}
+
+    @media (max-width:900px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>Talaba Portfolio</div>
+      </div>
+
+      <nav class="links">
+        <a href="#home" data-page="home">Home</a>
+        <a href="#about" data-page="about">About</a>
+        <a href="#hobbies" data-page="hobbies">Hobbies</a>
+        <a href="#contact" data-page="contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container hero">
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <div class="hero-grid">
+        <div class="card">
+          <h1>Salom! Men <span style="color:var(--accent)">Namozov Humoyun</span> </h1>
+          <p>
+            Men IT yo‘nalishida o‘qiydigan talaba. Veb dasturlash, dizayn va texnologiyalar
+            menga juda qiziq.
+          </p>
+
+          <div class="badges">
+            <div class="badge">HTML</div>
+            <div class="badge">CSS</div>
+            <div class="badge">JavaScript</div>
+            <div class="badge">Git/GitHub</div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" data-go="about">Men haqimda</button>
+            <button class="btn" data-go="hobbies">Qiziqishlarim</button>
+          </div>
+
+          <p class="small" style="margin-top:10px;">
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Tezkor ma’lumot</h2>
+          <div class="kpi">
+            <div class="box">
+              <div class="num" data-count="12">0</div>
+              <div class="label">Mini loyihalar</div>
+            </div>
+            <div class="box">
+              <div class="num" data-count="5">0</div>
+              <div class="label">Sevimli fanlar</div>
+            </div>
+            <div class="box">
+              <div class="num" data-count="3">0</div>
+              <div class="label">Hobbi turlari</div>
+            </div>
+            <div class="box">
+              <div class="num" data-count="2">0</div>
+              <div class="label">Til (UZ/EN)</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <h3>Bugungi motivatsiya</h3>
+            <p id="quote" class="small"></p>
+            <button class="btn" id="newQuoteBtn" type="button">Yangilash</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h2>Maqsadim</h2>
+          <p>Front-end yo‘nalishida kuchli mutaxassis bo‘lish va real loyihalarda ishlash.</p>
+        </div>
+        <div class="card">
+          <h2>Kuchli tomonlar</h2>
+          <ul class="list">
+            <li>Tez o‘rganaman</li>
+            <li>Jamoa bilan ishlay olaman</li>
+            <li>Mas’uliyatli va tartibli</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Reja</h2>
+          <ul class="list">
+            <li>Haftasiga 3 kun amaliyot</li>
+            <li>Har oy 1 ta loyiha</li>
+            <li>Portfolio yig‘ish</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page">
+      <div class="card">
+        <h1>Men haqimda</h1>
+        <p>
+          Men Humoyun, TATU universitetda “Dasturiy injiniring” yo‘nalishida 3-kurs talabasiman.
+          Web dasturlashga qiziqaman va har hafta kichik loyihalar qilaman.
+        </p>
+
+        <h2>Ta’lim</h2>
+        <ul class="list">
+          <li>Universitet: TATU</li>
+          <li>Yo‘nalish: Dasturiy injiniring</li>
+          <li>Kurs: 3</li>
+        </ul>
+
+        <h2>Ko‘nikmalar</h2>
+        <div class="badges">
+          <div class="badge">Responsive dizayn</div>
+          <div class="badge">DOM bilan ishlash</div>
+          <div class="badge">Git/GitHub</div>
+          <div class="badge">UI/UX asoslari</div>
+        </div>
+
+        <h2 style="margin-top:14px;">Timeline</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>2024</h3>
+            <p>HTML/CSS asoslarini mustahkamlash.</p>
+          </div>
+          <div class="card">
+            <h3>2025</h3>
+            <p>JavaScript va mini-loyihalar (todo, calculator, landing).</p>
+          </div>
+          <div class="card">
+            <h3>2026</h3>
+            <p>React va real loyiha amaliyoti (reja).</p>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <button class="btn" data-go="home">⬅ Home</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOBBIES -->
+    <section id="hobbies" class="page">
+      <div class="card">
+        <h1>Qiziqishlarim</h1>
+        <p>Quyida men yoqtiradigan mashg‘ulotlar va nima uchun yoqishini qisqacha yozdim.</p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h2>📚 Kitob o‘qish</h2>
+            <p>O‘zimni rivojlantirish va yangi g‘oyalar olish uchun.</p>
+            <button class="btn" type="button" onclick="like('Kitob o‘qish')">👍 Like</button>
+          </div>
+          <div class="card">
+            <h2>💻 Kod yozish</h2>
+            <p>Front-end interfeyslar, animatsiyalar va kichik loyihalar.</p>
+            <button class="btn" type="button" onclick="like('Kod yozish')">👍 Like</button>
+          </div>
+          <div class="card">
+            <h2>⚽ Sport</h2>
+            <p>Salomatlik va energiya uchun futbol / yugurish.</p>
+            <button class="btn" type="button" onclick="like('Sport')">👍 Like</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <h2>Like natijalari</h2>
+          <p class="small">Like soni brauzeringizda saqlanadi (localStorage).</p>
+          <div id="likesBox" class="small"></div>
+          <button class="btn" type="button" onclick="resetLikes()">Like’larni tozalash</button>
+        </div>
+
+        <div style="margin-top:14px;">
+          <button class="btn" data-go="home">⬅ Home</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page">
+      <div class="card">
+        <h1>Bog‘lanish</h1>
+        <p>Agar taklif yoki savolingiz bo‘lsa, formani to‘ldiring (demo: localStorage).</p>
+
+        <form class="form" id="contactForm">
+          <input class="input" id="name" type="text" placeholder="Ismingiz" />
+          <input class="input" id="email" type="email" placeholder="Email" />
+          <textarea class="input" id="message" placeholder="Xabaringiz..."></textarea>
+          <button class="btn" type="submit">Yuborish</button>
+        </form>
+
+        <div style="margin-top:14px;">
+          <h2>So‘nggi xabarlar</h2>
+          <div id="savedMessages"></div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <button class="btn" data-go="home">⬅ Home</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="small">© 2025 Talaba Portfolio — 1 ta HTML faylda (CSS+JS ichida).</div>
+    </footer>
+  </main>
+
+  <script>
+    // SPA: sectionlar orasida o‘tish
+    function showPage(pageId){
+      document.querySelectorAll("section.page").forEach(s => s.classList.remove("active"));
+      const el = document.getElementById(pageId);
+      if (el) el.classList.add("active");
+
+      // active nav
+      document.querySelectorAll("nav.links a").forEach(a => a.classList.remove("active"));
+      document.querySelectorAll(`nav.links a[data-page="${pageId}"]`).forEach(a => a.classList.add("active"));
+
+      // URL hash
+      if (location.hash !== "#" + pageId) history.replaceState(null, "", "#" + pageId);
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+
+    // nav click
+    document.querySelectorAll("nav.links a").forEach(a => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        showPage(a.dataset.page);
+      });
+    });
+
+    // quick buttons
+    document.querySelectorAll("[data-go]").forEach(btn => {
+      btn.addEventListener("click", () => showPage(btn.dataset.go));
+    });
+
+    // Hash bilan kirsa ham ishlasin
+    const initial = (location.hash || "#home").replace("#", "");
+    showPage(initial);
+
+    // KPI counter
+    function animateCount(el, target, duration = 800){
+      const startTime = performance.now();
+      function tick(now){
+        const progress = Math.min((now - startTime) / duration, 1);
+        el.textContent = Math.floor(target * progress);
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    document.querySelectorAll("[data-count]").forEach(el => {
+      const target = parseInt(el.getAttribute("data-count"), 10);
+      if (!Number.isNaN(target)) animateCount(el, target);
+    });
+
+    // Motivatsiya
+    const quotes = [
+      "Har kuni 1% yaxshilansang, yil oxirida katta natija bo‘ladi.",
+      "Amaliyot — eng yaxshi ustoz.",
+      "Kichik qadamlar katta marralarga olib boradi.",
+      "Bugun boshlash — eng to‘g‘ri vaqt."
+    ];
+    const quoteEl = document.getElementById("quote");
+    const btn = document.getElementById("newQuoteBtn");
+    function setQuote(){
+      if (!quoteEl) return;
+      quoteEl.textContent = quotes[Math.floor(Math.random()*quotes.length)];
+    }
+    setQuote();
+    if (btn) btn.addEventListener("click", setQuote);
+
+    // Hobbies likes
+    function getLikes(){ return JSON.parse(localStorage.getItem("likes") || "{}"); }
+    function setLikes(obj){ localStorage.setItem("likes", JSON.stringify(obj)); }
+    window.like = function(topic){
+      const likes = getLikes();
+      likes[topic] = (likes[topic] || 0) + 1;
+      setLikes(likes);
+      renderLikes();
+      alert(topic + " ga like bosildi!");
+    }
+    window.resetLikes = function(){
+      localStorage.removeItem("likes");
+      renderLikes();
+    }
+    function renderLikes(){
+      const box = document.getElementById("likesBox");
+      if (!box) return;
+      const likes = getLikes();
+      const keys = Object.keys(likes);
+      if(keys.length === 0){
+        box.textContent = "Hozircha like yo‘q.";
+        return;
+      }
+      box.innerHTML = keys.map(k => `• ${escapeHtml(k)}: <b>${likes[k]}</b>`).join("<br>");
+    }
+    renderLikes();
+
+    // Contact form: localStorage (demo)
+    const form = document.getElementById("contactForm");
+    if (form){
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const msg = document.getElementById("message").value.trim();
+        if(!name || !email || !msg){
+          alert("Iltimos, barcha maydonlarni to‘ldiring!");
+          return;
+        }
+        const data = { name, email, msg, time: new Date().toISOString() };
+        const list = JSON.parse(localStorage.getItem("messages") || "[]");
+        list.unshift(data);
+        localStorage.setItem("messages", JSON.stringify(list));
+        form.reset();
+        alert("Xabaringiz saqlandi! (Demo)");
+        renderMessages();
+      });
+    }
+
+    function renderMessages(){
+      const box = document.getElementById("savedMessages");
+      if (!box) return;
+      const list = JSON.parse(localStorage.getItem("messages") || "[]");
+      if(list.length === 0){
+        box.innerHTML = `<p class="small">Hozircha saqlangan xabar yo‘q.</p>`;
+        return;
+      }
+      box.innerHTML = list.slice(0,5).map(item => `
+        <div class="card" style="margin-top:10px">
+          <h3 style="margin-bottom:6px">${escapeHtml(item.name)} <span class="small">(${escapeHtml(item.email)})</span></h3>
+          <p>${escapeHtml(item.msg)}</p>
+          <div class="small">Vaqt: ${new Date(item.time).toLocaleString()}</div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+    renderMessages();
+  </script>
+</body>
+</html>
